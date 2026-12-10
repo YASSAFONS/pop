@@ -1,0 +1,2339 @@
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #111111;
+    }
+
+    /* ================= الهيدر ================= */
+    .yg-header {
+      background-color: #0B192C;
+      padding: 14px 25px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .yg-container {
+      max-width: 1250px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: ltr;
+      gap: 15px;
+    }
+
+    .yg-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .yg-logo-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #38BDF8;
+      background-color: #ffffff;
+    }
+
+    .yg-brand-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .yg-brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #38BDF8;
+      line-height: 1.1;
+      font-style: italic;
+    }
+
+    .yg-brand-subtitle {
+      font-size: 11px;
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
+    .yg-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .yg-nav a {
+      text-decoration: none;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .yg-nav a:hover,
+.yg-nav a.active {
+  color: #38BDF8;
+  font-weight: 700;
+}
+
+
+    .yg-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .yg-flags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .yg-flag-btn {
+      background: none;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      padding: 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .yg-flag-btn:hover,
+    .yg-flag-btn.active {
+      transform: scale(1.12);
+      border-color: #38BDF8;
+    }
+
+    .yg-flag-btn img {
+      width: 26px;
+      height: 18px;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+    }
+
+    .yg-cta-btn {
+      background-color: #EBC334;
+      color: #111111;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 10px 22px;
+      border-radius: 25px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .yg-cta-btn:hover {
+      background-color: #DFB522;
+      transform: translateY(-1px);
+    }
+
+
+
+    
+
+
+
+    /* ================= القسم الأول: السلايدر (75%) + الفيديو (25%) ================= */
+    .yg-hero-section {
+      max-width: 1250px;
+      margin: 25px auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 20px;
+      align-items: stretch;
+      direction: rtl;
+    }
+
+    .yg-slider-wrapper {
+      flex: 0 0 calc(75% - 10px);
+      max-width: calc(75% - 10px);
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 400px;
+      background-color: #0B192C;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .yg-slides-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.55s ease-in-out;
+    }
+
+    .yg-slide {
+      min-width: 100%;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .yg-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .yg-slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0.1) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+      color: #FFFFFF;
+    }
+
+    .yg-slide-overlay h2 {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    .yg-slide-overlay p {
+      font-size: 15px;
+      max-width: 580px;
+      line-height: 1.6;
+      color: #F1F5F9;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .yg-slider-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .yg-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.5);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .yg-dot.active {
+      width: 24px;
+      border-radius: 10px;
+      background-color: #EBC334;
+    }
+
+    .yg-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(11, 25, 44, 0.65);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s;
+    }
+
+    .yg-arrow:hover {
+      background-color: #0B192C;
+    }
+
+    .yg-arrow.prev { right: 14px; }
+    .yg-arrow.next { left: 14px; }
+
+    .yg-video-wrapper {
+      flex: 0 0 calc(25% - 10px);
+      max-width: calc(25% - 10px);
+      height: 400px;
+      border-radius: 20px;
+      overflow: hidden;
+      background-color: #000000;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      position: relative;
+    }
+
+    .yg-video-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .yg-video-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background-color: rgba(11, 25, 44, 0.82);
+      color: #38BDF8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 20px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* ================= الأقسام السفلية ================= */
+    .yg-page-section {
+      max-width: 1250px;
+      margin: 40px auto;
+      padding: 32px 24px;
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 6px 22px rgba(11, 25, 44, 0.08);
+      border: 1px solid #E2E8F0;
+    }
+
+    .yg-section-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0B192C;
+      margin-bottom: 18px;
+      border-bottom: 3px solid #38BDF8;
+      display: inline-block;
+      padding-bottom: 6px;
+    }
+
+   
+    /* قائمة البروجرامات المكبرة */
+   .yg-programs-container {
+  display: block;
+  margin-top: 26px;
+}
+
+  .yg-programs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 2fr));
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 30px;
+}
+
+.yg-program-card {
+  background: #ffffff;
+  border: 10px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.yg-program-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.yg-program-card.selected {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.yg-program-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+.yg-program-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.yg-program-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.yg-program-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.yg-program-price {
+  font-weight: 800;
+  color: #0284c7;
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+.yg-program-desc {
+  margin: 0;
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.yg-program-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.yg-btn-book {
+  flex: 1;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.yg-btn-book:hover {
+  background-color: #1d4ed8;
+}
+
+.yg-program-card.selected .yg-btn-book {
+  background-color: #16a34a;
+}
+
+.yg-btn-details {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.yg-btn-details:hover {
+  background-color: #bae6fd;
+}
+
+    /* ================= صفحة بيضاء كاملة على الشاشة للتفاصيل ================= */
+/* خلفية معتمة خفيفة تغطي الشاشة وتوسّط النافذة المنبثقة */
+.yg-white-details-page {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 23, 42, 0.55);
+  z-index: 9999;
+  overflow-y: auto;
+  padding: 54px 56px;
+  align-items: center;
+  justify-content: center;
+}
+
+.yg-white-details-page.open {
+  display: flex;
+}
+
+/* الكارت/النافذة البيضاء في النص */
+.yg-white-page-inner {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  max-height: 118vh;
+  overflow-y: auto;
+  margin: auto;
+  background-color: #ffffff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.yg-modal-close-x {
+  position: sticky;
+  top: 0;
+  float: left;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  font-weight: 900;
+  color: #64748b;
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px 8px;
+}
+
+.yg-modal-close-x:hover {
+  color: #0f172a;
+}
+
+
+.yg-back-programs-btn {
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.yg-back-programs-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.yg-modal-book-btn {
+  background-color: #16a34a;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.yg-modal-book-btn:hover {
+  background-color: #15803d;
+}
+
+    .yg-detail-page-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: #0B192C;
+      margin-bottom: 12px;
+    }
+
+    .yg-detail-page-price {
+      display: inline-block;
+      background-color: #E0F2FE;
+      color: #0284C7;
+      font-size: 19px;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .yg-detail-page-desc {
+      font-size: 18px;
+      line-height: 1.85;
+      color: #334155;
+      margin-bottom: 28px;
+    }
+
+    .yg-detail-page-imgs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .yg-detail-page-imgs img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid #E2E8F0;
+    }
+
+
+
+
+    /* ================= التجاوب مع الشاشات ================= */
+    @media (max-width: 768px) {
+      .yg-container {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .yg-nav {
+        order: 2;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 10px 0;
+        width: 100%;
+      }
+
+      .yg-actions {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .yg-hero-section {
+        flex-direction: column;
+      }
+
+      .yg-slider-wrapper,
+      .yg-video-wrapper {
+        flex: 0 0 100%;
+        max-width: 100%;
+        height: 320px;
+      }
+
+      .yg-slide-overlay h2 {
+        font-size: 22px;
+      }
+
+      .yg-programs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+  .yg-about-wrap {
+  max-width: 960px;
+  margin: 36px auto 24px;
+  padding: 0 18px;
+}
+
+.yg-about-card {
+  background-color: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 32px;
+  padding: 32px 28px;
+  box-shadow: 0 14px 36px rgba(11, 61, 122, 0.08);
+}
+
+.yg-about-heading-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.yg-about-heading-pill {
+  margin: 0;
+  padding: 10px 30px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0b3d7a;
+  background-color: #eff6ff;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 999px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.yg-about-copy {
+  margin: 0;
+  padding: 18px 20px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  font-size: 15.5px;
+  line-height: 1.9;
+  color: #1e293b;
+  text-align: start;
+}
+
+@media (max-width: 600px) {
+  .yg-about-card {
+    border-radius: 24px;
+    padding: 22px 16px;
+  }
+
+  .yg-about-heading-pill {
+    font-size: 19px;
+    padding: 8px 24px;
+  }
+
+  .yg-about-copy {
+    border-radius: 20px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+  }
+}
+
+.yg-card-book-btn.is-selected,
+.yg-card-book-btn.selected {
+  background-color: #0b5ed7;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px #0b5ed7;
+  opacity: 1;
+}
+
+.yg-footer {
+  margin-top: 48px;
+  width: 100%;
+  background: #083b6e;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+.yg-footer-waves {
+  width: 100%;
+  height: 68px;
+  line-height: 0;
+  background: transparent;
+}
+
+.yg-footer-waves svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.yg-wave-back {
+  fill: #38bdf8;
+  opacity: 0.55;
+}
+
+.yg-wave-mid {
+  fill: #0ea5e9;
+  opacity: 0.75;
+}
+
+.yg-wave-front {
+  fill: #083b6e;
+}
+
+.yg-footer-main {
+  background: #083b6e;
+  padding: 14px 24px 22px;
+}
+
+.yg-footer-container,
+.yg-footer-bottom-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.yg-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.yg-footer-logo {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: #0d4b88;
+}
+
+.yg-footer-title {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.yg-footer-tagline {
+  display: block;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 2px;
+}
+
+.yg-footer-divider {
+  width: 1px;
+  height: 58px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.yg-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.yg-footer-heading {
+  margin: 0 0 2px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.yg-footer-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #e6f2ff;
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: opacity 0.2s ease;
+}
+
+.yg-footer-contact-item:hover {
+  opacity: 0.85;
+}
+
+.yg-ico-wa {
+  color: #25d366;
+  display: inline-flex;
+}
+
+.yg-ico-mail {
+  color: #34d399;
+  display: inline-flex;
+}
+
+.yg-footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 2px;
+}
+
+.yg-social-btn.yg-social-ig {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ff2e4c;
+  border: 1px solid rgba(255, 46, 76, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.yg-social-btn.yg-social-ig:hover {
+  background: #ff2e4c;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.yg-footer-cta-art {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yg-footer-script-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.yg-footer-script {
+  font-family: 'Brush Script MT', 'Segoe Script', 'Comic Sans MS', cursive;
+  font-size: 1.65rem;
+  color: #ffffff;
+  line-height: 1.1;
+  transform: rotate(-3deg);
+}
+
+.yg-footer-arc {
+  width: 195px;
+  height: 18px;
+  margin-top: -2px;
+}
+
+.yg-footer-palm {
+  flex-shrink: 0;
+}
+
+.yg-footer-bottom {
+  background: #062f58;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 10px 24px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.yg-footer-legal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.yg-footer-legal a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+}
+
+.yg-footer-legal a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .yg-footer-divider {
+    display: none;
+  }
+
+  .yg-footer-container {
+    justify-content: flex-start;
+  }
+}
+.yg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 24, 46, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9999;
+}
+
+.yg-modal-backdrop.is-open {
+  display: flex;
+}
+
+.yg-modal-card {
+  width: 100%;
+  max-width: 680px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #ffffff;
+  color: #0f2942;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  border: 1px solid #dbe7f3;
+}
+
+.yg-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: #083b6e;
+  color: #ffffff;
+}
+
+.yg-modal-head h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.yg-modal-close {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.yg-modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.yg-section-label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #083b6e;
+}
+
+.yg-trips-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.yg-trip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #d5e3f0;
+  border-radius: 12px;
+  background: #f7fbff;
+  flex-wrap: wrap;
+}
+
+.yg-trip-info strong {
+  display: block;
+  font-size: 0.98rem;
+  color: #083b6e;
+}
+
+.yg-trip-info span {
+  font-size: 0.85rem;
+  color: #4b6584;
+}
+
+.yg-qty-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yg-qty-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #083b6e;
+  background: #ffffff;
+  color: #083b6e;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.yg-qty-btn:hover {
+  background: #083b6e;
+  color: #ffffff;
+}
+
+.yg-qty-val {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.yg-remove-trip-btn {
+  background: #ffe8ec;
+  color: #c9184a;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.yg-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.yg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.yg-field label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1e3a5f;
+}
+
+.yg-field input {
+  padding: 10px 12px;
+  border: 1px solid #c5d6e8;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-family: inherit;
+}
+
+.yg-trip-date-badge {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #e8f4ff;
+  border: 1px dashed #0ea5e9;
+  color: #083b6e;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.yg-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #eef6ff;
+  border: 1px solid #cfe3f8;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.yg-total-amount {
+  font-size: 1.15rem;
+  color: #083b6e;
+}
+
+.yg-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.yg-btn-secondary {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.yg-btn-pay {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: #0ea5e9;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.yg-btn-pay:hover {
+  background: #0284c7;
+}
+
+.yg-invoice-box {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  background-color: #f9fafb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.yg-invoice-box h4 {
+  margin: 0 0 12px 0;
+  font-size: 1.1rem;
+  color: #111827;
+}
+
+#selected-trips-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px 0;
+}
+
+#selected-trips-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px dashed #d1d5db;
+  font-size: 0.95rem;
+}
+
+.yg-invoice-row {
+  margin-bottom: 12px;
+}
+
+.yg-invoice-row label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+#guests-count {
+  width: 80px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  font-size: 1rem;
+}
+
+.yg-invoice-box {
+  max-width: 540px;
+  margin: 28px auto;
+  padding: 22px 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background-color: #ffffff;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  text-align: right;
+}
+
+.yg-invoice-box h4 {
+  margin: 0 0 16px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-align: center;
+}
+
+#selected-trips-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px 0;
+}
+
+#selected-trips-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  margin-bottom: 8px;
+  background-color: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #edf2f7;
+  font-size: 0.96rem;
+  color: #1e293b;
+}
+
+.yg-invoice-row {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.yg-invoice-row label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+#guests-count {
+  width: 90px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.yg-invoice-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 16px;
+}
+
+.yg-invoice-fields label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.yg-invoice-fields input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease;
+}
+
+.yg-invoice-fields input:focus {
+  outline: none;
+  border-color: #0b6e4f;
+}
+
+.yg-invoice-total {
+  margin: 16px 0;
+  padding: 12px 14px;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #065f46;
+  display: flex;
+  justify-content: space-between;
+}
+
+#confirm-whatsapp-btn {
+  width: 100%;
+  padding: 13px;
+  background-color: #25d366;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#confirm-whatsapp-btn:hover {
+  background-color: #1ebe5d;
+}
+
+.yg-cancel-note {
+  margin: 14px 0 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #64748b;
+  text-align: center;
+}
+  </style>
+
+  <!-- الهيدر -->
+  <header class="yg-header">
+    <div class="yg-container">
+      <a href="#home" class="yg-brand">
+   <img src="logo.png" alt="Yalla Gouna Logo" class="yg-logo-img" onerror="this.style.display='none'">
+        <div class="yg-brand-text">
+          <span class="yg-brand-title">Yalla Gouna</span>
+          <span class="yg-brand-subtitle" data-i18n="tagline">Your Experience Starts Here</span>
+        </div>
+      </a>
+
+      <nav class="yg-nav" id="nav-links">
+        <a href="#home"  data-i18n="home">الرئيسية</a>
+        <a href="#" data-i18n="custom">ظبط رحلتك على مزاجك</a>
+        <a href="#about" data-i18n="nav_about">من نحن</a>
+      </nav>
+
+      <div class="yg-actions">
+        <div class="yg-flags">
+          <button type="button" class="yg-flag-btn active" onclick="setLanguage('ar', this)" title="العربية">
+            <img src="https://flagcdn.com/w40/eg.png" alt="العربية">
+          </button>
+          <button type="button" class="yg-flag-btn" onclick="setLanguage('en', this)" title="English">
+            <img src="https://flagcdn.com/w40/gb.png" alt="English">
+          </button>
+          <button type="button" class="yg-flag-btn" onclick="setLanguage('de', this)" title="Deutsch">
+            <img src="https://flagcdn.com/w40/de.png" alt="Deutsch">
+          </button>
+          <button type="button" class="yg-flag-btn" onclick="setLanguage('ru', this)" title="Русский">
+            <img src="https://flagcdn.com/w40/ru.png" alt="Русский">
+          </button>
+        </div>
+
+      <a href="#ygProgramsGrid" class="yg-cta-btn" data-i18n="book" onclick="event.preventDefault(); scrollToFivePrograms();">احجز الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم الأول: الرئيسية (75% صور + 25% فيديو) -->
+  <section id="home" class="yg-hero-section">
+    <div class="yg-slider-wrapper" id="ygSlider">
+      <div class="yg-slides-track" id="ygTrack">
+        <div class="yg-slide">
+          <img src="gouna1.jpg" alt="El Gouna" onerror="this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80'">
+          <div class="yg-slide-overlay">
+            <h2 data-i18n="slide1_title">اكتشف الجونة على طريقتك</h2>
+            <p data-i18n="slide1_desc">رحلات يومية في الجونة ومميزة وكل اللي انت نفسك فيه هتلاقيه </p>.</p>
+          </div>
+        </div>
+
+   <div class="yg-slide yg-nye-slide">
+        <img src="" alt="New Year Parties in El Gouna" onerror="this.src='https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=1600&q=80'">
+        <div class="yg-slide-overlay yg-nye-overlay">
+          <h2 data-i18n="slide2_title"></h2>
+          <p data-i18n="slide2_desc">.</p>
+          
+        </div>
+      </div>
+
+        <div class="yg-slide">
+          <img src="" alt="Nightlife" onerror="this.src='https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80'">
+          <div class="yg-slide-overlay">
+            <h2 data-i18n="slide3_title"></h2>
+            <p data-i18n="slide3_desc">.</p>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="yg-arrow prev" onclick="moveSlide(-1)">❮</button>
+      <button type="button" class="yg-arrow next" onclick="moveSlide(1)">❯</button>
+      <div class="yg-slider-dots" id="ygDots"></div>
+    </div>
+
+    <div class="yg-video-wrapper">
+      <span class="yg-video-badge" data-i18n="video_badge">شاهد التجربة 🎬</span>
+      <video id="ygPromoVideo" controls autoplay muted loop playsinline>
+        <source src="promo.mp4" type="video/mp4">
+        <span data-i18n="video_fallback">متصفحك لا يدعم تشغيل الفيديو.</span>
+      </video>
+    </div>
+  </section>
+
+ <div id="ygProgramsGrid" class="yg-programs-grid">
+  <article class="yg-program-card" data-program-key="prog1" data-img1="بوابه الجونه.jpg" data-img2="Downtown.jpg" >
+    <img class="yg-program-img" src="Downtown.jpg" alt="El Gouna Sightseeing Tour">
+    <div class="yg-program-body">
+      <div class="yg-program-top">
+        <h3 class="yg-program-title" data-i18n="prog1_title">. جولة حرة في الجونة</h3>
+        <span class="yg-program-price">€120</span>
+      </div>
+    
+      <div class="yg-program-actions">
+        <button type="button" class="yg-btn-book" data-i18n="book_now">احجز الآن</button>
+        <button type="button" class="yg-btn-details" data-i18n="details">التفاصيل</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="yg-program-card" data-program-key="prog2" data-price="110" data-img1="يخت benner yech.png" data-img2="gouna2.jpg">
+    <img class="yg-program-img" src="يخت benner yech.png" alt="Yacht & Dolphin Trip">
+    <div class="yg-program-body">
+      <div class="yg-program-top">
+        <h3 class="yg-program-title" data-i18n="prog2_title">. رحلة يخت ومشاهدة الدلافين</h3>
+        <span class="yg-program-price">€110</span>
+      </div>
+     
+      <div class="yg-program-actions">
+        <button type="button" class="yg-btn-book" data-i18n="book_now">احجز الآن</button>
+        <button type="button" class="yg-btn-details" data-i18n="details">التفاصيل</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="yg-program-card" data-program-key="prog3" data-price="45" data-img1="gouna2.jpg" data-img2="gouna3.jpg">
+    <img class="yg-program-img" src="gouna2.jpg" alt="Nightlife & Parties">
+    <div class="yg-program-body">
+      <div class="yg-program-top">
+        <h3 class="yg-program-title" data-i18n="prog3_title">سهرات وحفلات ليلية</h3>
+        <span class="yg-program-price">€45</span>
+      </div>
+     
+      <div class="yg-program-actions">
+        <button type="button" class="yg-btn-book" data-i18n="book_now">احجز الآن</button>
+        <button type="button" class="yg-btn-details" data-i18n="details">التفاصيل</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="yg-program-card" data-program-key="prog4" data-price="180" data-img1="فيلا .jpg" data-img2="gouna1.jpg">
+    <img class="yg-program-img" src="فيلا .jpg" alt="Villa or Chalet Stay">
+    <div class="yg-program-body">
+      <div class="yg-program-top">
+        <h3 class="yg-program-title" data-i18n="prog4_title">. إقامة فيلا أو شاليه في الجونة</h3>
+        <span class="yg-program-price">€180</span>
+      </div>
+
+      <div class="yg-program-actions">
+        <button type="button" class="yg-btn-book" data-i18n="book_now">احجز الآن</button>
+        <button type="button" class="yg-btn-details" data-i18n="details">التفاصيل</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="yg-program-card" data-program-key="prog5" data-price="240" data-img1="gouna2.jpg" data-img2="فيلا .jpg">
+    <img class="yg-program-img" src="gouna2.jpg" alt="Complete Combo Package">
+    <div class="yg-program-body">
+      <div class="yg-program-top">
+        <h3 class="yg-program-title" data-i18n="prog5_title">. باكج متكامل (جولة + بحر + سهرة)</h3>
+        <span class="yg-program-price">€240</span>
+      </div>
+      
+      <div class="yg-program-actions">
+        <button type="button" class="yg-btn-book" data-i18n="book_now">احجز الآن</button>
+        <button type="button" class="yg-btn-details" data-i18n="details">التفاصيل</button>
+      </div>
+    </div>
+  </article>
+</div>
+
+<div id="invoice-section" class="yg-invoice-box" style="display: none;">
+  <h4>ملخص الحجز والفاتورة</h4>
+
+  <!-- قائمة الرحلات المختارة -->
+  <ul id="selected-trips-list"></ul>
+
+  <!-- اختيار عدد الأفراد -->
+  <div class="yg-invoice-row">
+    <label for="guests-count">عدد الأفراد:</label>
+    <input type="number" id="guests-count" value="1" min="1" max="50">
+  </div>
+
+  <!-- بيانات العميل -->
+  <div class="yg-invoice-fields">
+    <input type="text" id="cust-name" placeholder="الاسم بالكامل" required>
+    <input type="tel" id="cust-phone" placeholder="رقم التليفون للتواصل" required>
+    <input type="text" id="cust-pickup" placeholder="مكان الركوب / التحرك" required>
+    <div>
+
+      <label for="trip-date">تاريخ الرحلة (بعد 3 أيام):</label>
+      <input type="date" id="trip-date" required>
+    </div>
+  </div>
+
+  <!-- الإجمالي الكلي -->
+  <div class="yg-invoice-total">
+    الإجمالي الكلي: €<span id="invoice-total">0</span>
+  </div>
+
+  <!-- زر التأكيد والإرسال لواتساب -->
+  <button type="button" id="confirm-whatsapp-btn">
+    تأكيد الحجز عبر واتساب
+  </button>
+
+  <!-- ملاحظة سياسة الإلغاء في أسفل الفاتورة -->
+  <p class="yg-cancel-note">
+  
+  </p>
+</div>
+
+<!-- الصفحة البيضاء الكاملة للتفاصيل + زر عودة للبرامج -->
+<div class="yg-white-details-page" id="whiteDetailsPage">
+  <div class="yg-white-page-inner">
+    <button type="button" class="yg-modal-close-x" onclick="closeWhiteDetailsPage()" aria-label="Close">×</button>
+
+    <h2 class="yg-detail-page-title" id="detailPageTitle"></h2>
+  </p>
+   </p>
+    <p class="yg-detail-page-desc" id="detailPageDesc"></p>
+
+    <div class="yg-detail-page-imgs">
+      <img id="detailImg1" src="" alt="Program Image 1">
+      <img id="detailImg2" src="" alt="Program Image 2">
+    </div>
+
+    <div class="yg-modal-footer">
+      <button type="button" class="yg-back-programs-btn" onclick="closeWhiteDetailsPage()">
+        <span data-i18n="close_modal">إغلاق</span>
+      </button>
+    
+       
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+    
+       
+  <!-- الصفحة البيضاء الكاملة للتفاصيل + زر عودة للبرامج -->
+  <div class="yg-white-details-page" id="whiteDetailsPage">
+    <div class="yg-white-page-inner">
+      <button type="button" class="yg-back-programs-btn" onclick="closeWhiteDetailsPage()">
+        <span>→</span>
+        <span data-i18n="back_to_programs">عودة للبرامج</span>
+      </button>
+
+      <h2 class="yg-detail-page-title" id="detailPageTitle"></h2>
+      <div class="yg-detail-page-price" id="detailPagePrice"></div>
+      <p class="yg-detail-page-desc" id="detailPageDesc"></p>
+
+      <div class="yg-detail-page-imgs">
+        <img id="detailImg1" src="" alt="Program Image 1">
+        <img id="detailImg2" src="" alt="Program Image 2">
+      </div>
+    </div>
+  </div>
+
+  <section id="about" class="yg-about-wrap">
+  <div class="yg-about-card">
+    <div class="yg-about-heading-box">
+      <h2 class="yg-about-heading-pill" data-i18n="about_pill_title">من نحن</h2>
+    </div>
+
+    <p class="yg-about-copy" data-i18n="about_full_copy">
+      يلا الجونة تجربة متكاملة وتنظيم رحلات في الجونة واليخوت والسهرات والإقامة بسهولة ووضوح، ولو في برنامج مش موجود وأنت محتاج تجربه في الجونة قولنا عليه وعايز تمشي يومك إزاي واحنا نظبطه لك، مع اهتمام بدقة التفاصيل من لحظة الوصول حتى نهاية رحلتك، وتقدر تختار برنامج واحد أو أكثر من البرامج وتجمعهم في طلب حجز واحد ويناسب وقتك وميزانيتك بكل مرونة.
+    </p>
+  </div>
+
+
+
+</section>
+
+<footer class="yg-footer" id="ygFooter">
+  <div class="yg-footer-waves" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+      <path class="yg-wave-back" d="M0,45 C240,95 480,5 760,55 C1040,105 1260,15 1440,50 L1440,110 L0,110 Z"></path>
+      <path class="yg-wave-mid" d="M0,65 C280,20 540,105 840,50 C1120,0 1300,85 1440,40 L1440,110 L0,110 Z"></path>
+      <path class="yg-wave-front" d="M0,78 C320,115 620,25 960,75 C1200,110 1340,45 1440,68 L1440,110 L0,110 Z"></path>
+    </svg>
+  </div>
+
+  <div class="yg-footer-main">
+    <div class="yg-footer-container" dir="ltr">
+      <!-- 1. الشمال: اللوجو والاسم -->
+      <div class="yg-footer-brand">
+        <img src="logo.png" alt="Yalla Gouna Logo" class="yg-footer-logo" onerror="this.style.display='none'">
+        <div class="yg-footer-brand-text">
+          <span class="yg-footer-title">Yalla Gouna</span>
+          <span class="yg-footer-tagline" data-i18n="tagline">Your Experience Starts Here</span>
+        </div>
+      </div>
+
+      <span class="yg-footer-divider" aria-hidden="true"></span>
+
+      <!-- 2. Contact Us (بدّل الرقم والإيميل هنا ببياناتك) -->
+      <div class="yg-footer-col">
+        <h4 class="yg-footer-heading" data-i18n="footer_contact">Contact Us</h4>
+        <a id="ygFooterPhoneLink" href="https://wa.me/YOUR_PHONE_NUMBER" target="_blank" rel="noopener" class="yg-footer-contact-item">
+          <span class="yg-ico-wa" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.84 11.84 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+          </span>
+          <span id="ygFooterPhone">201554679616</span>
+        </a>
+        <a id="ygFooterEmailLink" href="yallagouna12@example.com" class="yg-footer-contact-item">
+          <span class="yg-ico-mail" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+          </span>
+          <span id="ygFooterEmail">yallagouna12@example.com</span>
+        </a>
+      </div>
+
+      <span class="yg-footer-divider" aria-hidden="true"></span>
+
+      <!-- 3. Follow Us (إنستجرام فقط باللون الأحمر) -->
+      <div class="yg-footer-col">
+        <h4 class="yg-footer-heading" data-i18n="footer_follow">Follow Us</h4>
+        <div class="yg-footer-socials">
+         <a id="ygFooterIgLink" href="https://www.instagram.com/yallagouna1?fqnt=dDZkcmUxa2Nycmkz" target="_blank" rel="noopener" aria-label="Instagram" class="yg-social-btn yg-social-ig">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+    <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+    <circle cx="12" cy="12" r="4"></circle>
+    <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle>
+  </svg>
+</a>
+        </div>
+      </div>
+
+      <!-- 4. اليمين: See you in El Gouna! والنخلة -->
+      <div class="yg-footer-cta-art">
+        <div class="yg-footer-script-wrap">
+          <span class="yg-footer-script">See you in El Gouna!</span>
+          <svg class="yg-footer-arc" viewBox="0 0 240 28" aria-hidden="true">
+            <path d="M8,22 Q120,2 232,18" fill="none" stroke="#f5b82e" stroke-width="3.5" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <svg class="yg-footer-palm" viewBox="0 0 64 90" width="44" height="62" aria-hidden="true">
+          <path d="M31,88 C31,64 33,44 35,28" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"></path>
+          <path d="M35,28 C22,16 8,20 2,28 C12,26 24,26 35,28 Z" fill="#ffffff"></path>
+          <path d="M35,28 C26,10 14,6 6,10 C15,12 25,18 35,28 Z" fill="#ffffff"></path>
+          <path d="M35,28 C38,10 50,6 58,12 C49,14 41,19 35,28 Z" fill="#ffffff"></path>
+          <path d="M35,28 C48,18 60,22 63,31 C53,28 43,27 35,28 Z" fill="#ffffff"></path>
+          <path d="M35,28 C45,30 54,38 56,46 C48,39 41,33 35,28 Z" fill="#ffffff"></path>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="yg-footer-bottom">
+    <div class="yg-footer-bottom-inner" dir="ltr">
+      <span class="yg-footer-copy" data-i18n="footer_copy">© 2026 Yalla Gouna. All rights reserved.</span>
+      <div class="yg-footer-legal">
+        <a href="#privacy" onclick="event.preventDefault();" data-i18n="privacy_policy">Privacy Policy</a>
+        <span>|</span>
+        <a href="#terms" onclick="event.preventDefault();" data-i18n="terms_conditions">Terms & Conditions</a>
+        <span>|</span>
+        <a href="#faq" onclick="event.preventDefault();" data-i18n="faq">FAQ</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</head>
+
+  <script>
+    const programMedia = {
+   
+
+
+  
+    p1: {
+  title: "جولة حرة في الجونة",
+  price: "€150",
+  steps: [
+    {
+      text: "الكلام هنا",
+      img1: "بوابه الجونه.jpg"
+    }
+  ]
+},
+      p2: {
+        price: '110 €',
+        img1: 'gouna2.jpg',
+        fallback1: 'https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=900&q=80',
+        img2: 'gouna1.jpg',
+        fallback2: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80'
+      },
+      p3: {
+        price: '45 €',
+        img1: 'gouna3.jpg',
+        fallback1: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80',
+        img2: 'gouna1.jpg',
+        fallback2: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80'
+      },
+      p4: {
+        price: '50 €',
+        img1: 'gouna1.jpg',
+        fallback1: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80',
+        img2: 'gouna2.jpg',
+        fallback2: 'https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=900&q=80'
+      },
+      p5: {
+        price: '80 €',
+        img1: 'gouna2.jpg',
+        fallback1: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80',
+        img2: 'gouna3.jpg',
+        fallback2: 'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=900&q=80'
+      }
+    };
+
+  
+
+    let currentLang = 'ar';
+    const selectedPrograms = new Set();
+    let guestCount = 1;
+    let activeDetailProgramId = null;
+
+function scrollToFivePrograms() {
+  const programsEl =
+    document.getElementById('ygProgramsGrid') ||
+    document.querySelector('.yg-programs-grid') ||
+    document.querySelector('[data-program-key]')?.parentElement;
+
+  if (!programsEl) return;
+
+  // لو في عنوان أو قسم أعلى الكروت مباشرةً نأخذه في الاعتبار عشان يظهر العنوان والكروت معاً
+  const container = programsEl.closest('section') || programsEl;
+  const header = document.querySelector('header');
+  const headerHeight = header ? header.offsetHeight : 0;
+
+  const targetY =
+    container.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+
+  window.scrollTo({
+    top: Math.max(0, targetY),
+    behavior: 'smooth'
+  });
+}
+
+
+
+   function setLanguage(lang, btnElement) {
+  const dict = (typeof ygTranslations !== 'undefined' && (ygTranslations[lang] || ygTranslations.ar))
+    || (typeof translations !== 'undefined' && (translations[lang] || translations.ar))
+    || {};
+
+  currentLang = lang;
+
+  document.querySelectorAll('.yg-flag-btn').forEach((btn) => btn.classList.remove('active'));
+  if (btnElement) {
+    btnElement.classList.add('active');
+  } else {
+    const matchedBtn = document.querySelector(`.yg-flag-btn[onclick*="'${lang}'"]`);
+    if (matchedBtn) matchedBtn.classList.add('active');
+  }
+
+  document.documentElement.lang = lang;
+  const dir = dict.dir || (lang === 'ar' ? 'rtl' : 'ltr');
+  document.documentElement.dir = dir;
+
+  const navLinks = document.getElementById('nav-links');
+  if (navLinks) navLinks.style.direction = dir;
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (Object.prototype.hasOwnProperty.call(dict, key)) {
+      el.textContent = dict[key];
+    }
+  });
+
+  ['p1', 'p2', 'p3', 'p4', 'p5'].forEach((id) => {
+    const btn = document.getElementById(`btn-${id}`);
+    if (btn) {
+       selectedPrograms.has(id)
+        ? dict.chosen_done
+        : dict.choose_for_you;
+    }
+  });
+
+  if (activeDetailProgramId) {
+    renderWhiteDetailsContent(activeDetailProgramId);
+  }
+
+  updateBookingSummary();
+  localStorage.setItem('yg_lang', lang);
+}
+
+    // السلايدر
+    const track = document.getElementById('ygTrack');
+    const slides = document.querySelectorAll('.yg-slide');
+    const dotsContainer = document.getElementById('ygDots');
+    let currentIndex = 0;
+    let autoSlideInterval;
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.classList.add('yg-dot');
+      if (idx === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(idx));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.yg-dot');
+
+    function updateSlider() {
+      track.style.transform = `translateX(${currentIndex * 100}%)`;
+      dots.forEach(d => d.classList.remove('active'));
+      dots[currentIndex].classList.add('active');
+    }
+
+    function moveSlide(step) {
+      currentIndex = (currentIndex + step + slides.length) % slides.length;
+      updateSlider();
+      resetTimer();
+    }
+
+    function goToSlide(index) {
+      currentIndex = index;
+      updateSlider();
+      resetTimer();
+    }
+
+    function startAutoSlide() {
+      autoSlideInterval = setInterval(() => moveSlide(1), 4000);
+    }
+
+    function resetTimer() {
+      clearInterval(autoSlideInterval);
+      startAutoSlide();
+    }
+
+    document.getElementById('ygSlider').addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+    document.getElementById('ygSlider').addEventListener('mouseleave', startAutoSlide);
+
+    // فتح/إغلاق البروجرامات الخمسة
+    function toggleProgramsList() {
+      const container = document.getElementById('programsContainer');
+      container.classList.toggle('open');
+    }
+
+    // فتح الصفحة البيضاء الكاملة للتفاصيل
+    function openWhiteDetailsPage(progId) {
+      activeDetailProgramId = progId;
+      renderWhiteDetailsContent(progId);
+      const page = document.getElementById('whiteDetailsPage');
+      page.classList.add('open');
+      page.scrollTop = 0;
+    }
+
+  function renderWhiteDetailsContent(progid) {
+  const dict = (typeof ygTranslations !== 'undefined' && (ygTranslations[currentLang] || ygTranslations.ar))
+    || (typeof translations !== 'undefined' && (translations[currentLang] || translations.ar))
+    || {};
+
+  const media = (typeof programMedia !== 'undefined') ? programMedia[progid] : null;
+  if (!dict || !media) return;
+
+  const progNum = String(progid || '').replace(/\D/g, '') || '1';
+  const progKey = `prog${progNum}`;
+
+  const titleEl = document.getElementById('detailPageTitle');
+  const priceEl = document.getElementById('detailPagePrice');
+  const descEl = document.getElementById('detailPageDesc');
+
+  if (titleEl) titleEl.textContent = dict[`${progKey}_title`] || '';
+  if (priceEl) priceEl.textContent = media.price;
+  if (descEl) {
+    descEl.textContent = dict[`${progKey}_full`] || dict[`${progKey}_desc`] || '';
+  }
+
+  const img1 = document.getElementById('detailImg1');
+  const img2 = document.getElementById('detailImg2');
+  if (img1) {
+    img1.onerror = () => { img1.src = media.fallback1; };
+    img1.src = media.img1;
+  }
+  if (img2) {
+    img2.onerror = () => { img2.src = media.fallback2; };
+    img2.src = media.img2;
+  }
+}
+
+function bookSelectedProgramFromDetails() {
+  if (!activeDetailProgramId) return;
+
+  if (typeof selectedPrograms !== 'undefined' && selectedPrograms instanceof Set) {
+    selectedPrograms.add(activeDetailProgramId);
+  }
+
+  const dict = (typeof ygTranslations !== 'undefined' && (ygTranslations[currentLang] || ygTranslations.ar)) || {};
+  const blueBtn = document.getElementById(`btn-${activeDetailProgramId}`);
+  if (blueBtn) {
+    blueBtn.classList.add('selected', 'is-selected', 'active');
+    blueBtn.setAttribute('aria-pressed', 'true');
+    blueBtn.textContent = dict.chosen_done ? `✓ ${dict.chosen_done}` : '✓ تم الاختيار';
+  }
+
+  if (typeof updateBookingSummary === 'function') {
+    updateBookingSummary();
+  }
+
+  if (typeof closeWhiteDetailsPage === 'function') {
+    closeWhiteDetailsPage();
+  }
+}
+
+    // العودة للبرامج من الصفحة البيضاء
+    function closeWhiteDetailsPage() {
+      document.getElementById('whiteDetailsPage').classList.remove('open');
+      activeDetailProgramId = null;
+      document.getElementById('programsContainer').classList.add('open');
+      document.getElementById('custom-trip').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // اختيار أو إلغاء اختيار بروجرام
+    function toggleChooseProgram(progId) {
+      const card = document.getElementById(`card-${progId}`);
+      const btn = document.getElementById(`btn-${progId}`);
+
+      if (selectedPrograms.has(progId)) {
+        selectedPrograms.delete(progId);
+        card.classList.remove('selected');
+        btn.classList.remove('chosen');
+        btn.textContent = translations[currentLang].choose_for_you;
+      } else {
+        selectedPrograms.add(progId);
+        card.classList.add('selected');
+        btn.classList.add('chosen');
+      btn.textContent = (ygTranslations[currentLang] || ygTranslations.ar).chosen_done;
+      }
+
+      updateBookingSummary();
+    }
+function selectProgramFromDetails() {
+  const progId = activeDetailProgramId;
+  if (!progId) return;
+
+  if (typeof closeWhiteDetailsPage === 'function') {
+    closeWhiteDetailsPage();
+  }
+
+  const card = document.getElementById(`card-${progId}`);
+  const btn = document.getElementById(`btn-${progId}`);
+
+  if (typeof selectedPrograms !== 'undefined' && selectedPrograms instanceof Set) {
+    selectedPrograms.add(progId);
+  }
+
+  if (card) {
+    card.classList.add('selected', 'is-booked');
+  }
+
+  if (btn) {
+    btn.classList.add('selected', 'chosen', 'is-booked', 'active');
+    btn.setAttribute('aria-pressed', 'true');
+  }
+
+  if (typeof updateBookingSummary === 'function') {
+    updateBookingSummary();
+  }
+
+  const programsSection =
+    document.getElementById('programs') ||
+    document.getElementById('ygProgramsGrid') ||
+    (card && (card.closest('section') || card.parentElement));
+
+  if (programsSection) {
+    programsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if (typeof scrollToFivePrograms === 'function') {
+    scrollToFivePrograms();
+  }
+}
+  function selectProgramFromDetails() {
+  const progId = activeDetailProgramId;
+  if (!progId) return;
+
+  if (typeof closeWhiteDetailsPage === 'function') {
+    closeWhiteDetailsPage();
+  }
+
+  const card = document.getElementById(`card-${progId}`);
+  const btn = document.getElementById(`btn-${progId}`);
+  const dict = (typeof ygTranslations !== 'undefined' && (ygTranslations[currentLang] || ygTranslations.ar)) || {};
+
+  if (typeof selectedPrograms !== 'undefined' && selectedPrograms instanceof Set) {
+    selectedPrograms.add(progId);
+  }
+
+  if (card) {
+    card.classList.add('selected');
+  }
+
+  if (btn) {
+    btn.classList.add('selected', 'chosen');
+   btn.textContent = dict.chosen_done || 'تم الاختيار';
+  }
+
+  if (typeof updateBookingSummary === 'function') {
+    updateBookingSummary();
+  }
+}
+
+    // تأكيد الحجز عبر واتساب برقمك 201554679616
+    function confirmOnWhatsApp() {
+      const chosenText = document.getElementById('selectedProgramsText').textContent;
+      const totalAmount = document.getElementById('finalTotalEur').textContent;
+
+      if (selectedPrograms.size === 0) {
+        alert(translations[currentLang].none_selected);
+        return;
+      }
+
+      const message = encodeURIComponent(
+        `Yalla Gouna Booking:\nPrograms: ${chosenText}\nGuests: ${guestCount}\nTotal Price: ${totalAmount} EUR`
+      );
+      const waUrl = `https://api.whatsapp.com/send?phone=201554679616&text=${message}`;
+      const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = waUrl;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedLang = localStorage.getItem('yg_lang') || 'ar';
+      setLanguage(savedLang);
+      startAutoSlide();
+    });
+
+    const ygTranslations = {
+  ar: {
+    book_now: 'احجز الآن',
+    selected_btn: 'تم الاختيار ✓',
+    details: 'التفاصيل',
+    close_modal: 'إغلاق',
+    back_to_programs: 'عودة للبرامج',
+    no_selection: 'البرامج المختارة: لم يتم اختيار برنامج بعد (يمكنك اختيار أكثر من برنامج)',
+    selection_prefix: 'البرامج المختارة',
+    price_label: 'السعر',
+    alert_chosen_prefix: 'البرامج المختارة ',
+    alert_none: 'تم فتح الحجز؛ يمكنك اختيار برنامج أو أكثر من القائمة.',
+
+    prog1_title: '. جولة حرة في الجونة',
+   prog1_desc: 'جولة مرنة لاستكشاف أبرز معالم الجونة وأجوائها المميزة.',
+    prog1_full: ``,
+
+    prog2_title: '. رحلة يخت ومشاهدة الدلافين',
+    prog2_desc: 'يوم بحري كامل لمشاهدة الدلافين مع توقفات بحرية وغداء على متن اليخت.',
+    prog2_full: 'رحلة بحرية متكاملة باليخت في البحر الأحمر مع فرصة لمشاهدة الدلافين، أنشطة مائية، ووجبة غداء ومشروبات.',
+
+    prog3_title: '. سهرات وحفلات ليلية',
+    prog3_desc: 'سهرات مسائية وحجوزات لأبرز الأماكن والفعاليات الليلية في الجونة.',
+    prog3_full: 'تنظيم وحجز لأجمل السهرات والسهرات الليلية في الجونة بأجواء ممتعة وتنسيق مسبق.',
+
+    prog4_title: '. إقامة فيلا أو شاليه في الجونة',
+    prog4_desc: 'فيلات وشاليهات مختارة بعناية لإقامة مريحة وخصوصية داخل الجونة.',
+    prog4_full: 'إقامة مريحة في فيلا أو شاليه داخل الجونة مناسبة للعائلات والأصدقاء مع سهولة الوصول للخدمات.',
+
+    prog5_title: '. باكج متكامل (جولة + بحر + سهرة)',
+    prog5_desc: 'باكج يجمع الجولة والرحلة البحرية والسهرة في خطة واحدة متكاملة.',
+    prog5_full: 'باكج شامل يجمع بين جولة الجونة، رحلة اليخت البحرية، والسهرة الليلية بسعر مجمّع وتنسيق كامل.'
+  },
+
+};
+
+let currentYgLang = 'ar';
+let activeDetailKey = null;
+const selectedProgramsMap = new Map();
+
+function getLangDict(lang) {
+  return ygTranslations[lang] || ygTranslations.ar;
+}
+
+function updateYgSummary() {
+  const summaryEl = document.getElementById('ygSelectedSummary');
+  if (!summaryEl) return;
+  const dict = getLangDict(currentYgLang);
+  const titles = Array.from(selectedProgramsMap.keys()).map((key) => dict[`${key}_title`] || key);
+
+  summaryEl.textContent = titles.length
+    ? `${dict.selection_prefix} (${titles.length}): ${titles.join(', ')}`
+    : dict.no_selection;
+}
+
+function renderWhiteDetailsContent(key) {
+  const dict = getLangDict(currentYgLang);
+  const card = document.querySelector(`.yg-program-card[data-program-key="${key}"]`);
+  if (!card) return;
+
+  const titleEl = document.getElementById('detailPageTitle');
+  const priceEl = document.getElementById('detailPagePrice');
+  const descEl = document.getElementById('detailPageDesc');
+  const img1El = document.getElementById('detailImg1');
+  const img2El = document.getElementById('detailImg2');
+
+  if (titleEl) titleEl.textContent = dict[`${key}_title`] || '';
+  if (priceEl) priceEl.textContent = `${dict.price_label}: €${card.dataset.price || ''}`;
+  if (descEl) descEl.textContent = dict[`${key}_full`] || dict[`${key}_desc`] || '';
+  if (img1El) img1El.src = card.dataset.img1 || '';
+  if (img2El) img2El.src = card.dataset.img2 || card.dataset.img1 || '';
+}
+
+function openWhiteDetailsPage(key) {
+  activeDetailKey = key;
+  renderWhiteDetailsContent(key);
+  const page = document.getElementById('whiteDetailsPage');
+  if (page) {
+    page.style.display = 'block';
+    page.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function closeWhiteDetailsPage() {
+  activeDetailKey = null;
+  const page = document.getElementById('whiteDetailsPage');
+  if (page) page.style.display = 'none';
+}
+
+function applyYallaGounaLanguage(lang) {
+  currentYgLang = ygTranslations[lang] ? lang : 'ar';
+  const dict = getLangDict(currentYgLang);
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const k = el.getAttribute('data-i18n');
+    if (k === 'book_now') {
+      const card = el.closest('.yg-program-card');
+      const isSelected = card && card.classList.contains('selected');
+      el.textContent = isSelected ? dict.selected_btn : dict.book_now;
+    } else if (dict[k]) {
+      el.textContent = dict[k];
+    }
+  });
+
+  updateYgSummary();
+  if (activeDetailKey) {
+    renderWhiteDetailsContent(activeDetailKey);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const savedLang = localStorage.getItem('yg_lang') || document.documentElement.lang || 'ar';
+  applyYallaGounaLanguage(savedLang);
+
+  document.querySelectorAll('.yg-program-card').forEach((card) => {
+    const key = card.dataset.programKey;
+    const price = Number(card.dataset.price || 0);
+    const bookBtn = card.querySelector('.yg-btn-book');
+    const detailsBtn = card.querySelector('.yg-btn-details');
+
+    if (bookBtn) {
+      bookBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const dict = getLangDict(currentYgLang);
+        card.classList.toggle('selected');
+
+        if (card.classList.contains('selected')) {
+          selectedProgramsMap.set(key, price);
+          bookBtn.textContent = dict.selected_btn;
+        } else {
+          selectedProgramsMap.delete(key);
+          bookBtn.textContent = dict.book_now;
+        }
+        updateYgSummary();
+      });
+    }
+
+    if (detailsBtn) {
+      detailsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openWhiteDetailsPage(key);
+      });
+    }
+  });
+
+  const mainBookBtn = document.getElementById('ygMainBookBtn');
+  if (mainBookBtn) {
+    mainBookBtn.disabled = false;
+    mainBookBtn.addEventListener('click', () => {
+      const dict = getLangDict(currentYgLang);
+      const chosenTitles = Array.from(selectedProgramsMap.keys()).map((k) => dict[`${k}_title`] || k);
+      alert(chosenTitles.length ? `${dict.alert_chosen_prefix}${chosenTitles.join('\n- ')}` : dict.alert_none);
+    });
+  }
+});
+document.addEventListener("DOMContentLoaded", () => {
+  // ضع رقم الواتساب الخاص بك بالصيغة الدولية بدون + أو أصفار في البداية
+  const WHATSAPP_NUMBER = "201554679616";
+
+  let selectedTrips = [];
+
+  const invoiceSection = document.getElementById("invoice-section");
+  const tripsListEl = document.getElementById("selected-trips-list");
+  const guestsInput = document.getElementById("guests-count");
+  const totalEl = document.getElementById("invoice-total");
+  const dateInput = document.getElementById("trip-date");
+  const confirmBtn = document.getElementById("confirm-whatsapp-btn");
+
+  // ضبط تاريخ الرحلة تلقائياً ليكون بعد 3 أيام من اليوم
+  const defaultDate = new Date();
+  defaultDate.setDate(defaultDate.getDate() + 3);
+  if (dateInput) {
+    dateInput.value = defaultDate.toISOString().split("T")[0];
+  }
+
+  // دالة تحديث الفاتورة وحساب الإجمالي
+  function updateInvoice() {
+    if (!invoiceSection || !tripsListEl || !totalEl || !guestsInput) return;
+
+    if (selectedTrips.length === 0) {
+      invoiceSection.style.setProperty("display", "none", "important");
+      totalEl.textContent = "0";
+      return;
+    }
+
+    invoiceSection.style.setProperty("display", "block", "important");
+
+    const parentModal = invoiceSection.closest(".modal, .yg-modal, [id*='modal']");
+    if (parentModal) {
+      parentModal.style.setProperty("display", "block", "important");
+      parentModal.classList.add("active", "open", "show");
+    }
+
+    tripsListEl.innerHTML = "";
+    let baseSum = 0;
+
+    selectedTrips.forEach((trip) => {
+      baseSum += trip.price;
+      const li = document.createElement("li");
+      li.innerHTML = `<span>${trip.title}</span><strong>€${trip.price}</strong>`;
+      tripsListEl.appendChild(li);
+    });
+
+    const guests = Math.max(1, parseInt(guestsInput.value, 10) || 1);
+    const finalTotal = baseSum * guests;
+    totalEl.textContent = finalTotal;
+  }
+
+  // ربط أزرار الحجز من ضغطة واحدة بدون تكرار
+  const bookButtons = document.querySelectorAll(".yg-btn-book");
+  bookButtons.forEach((btn) => {
+    if (btn.dataset.ygBound === "1") return;
+    btn.dataset.ygBound = "1";
+
+    btn.addEventListener("click", function () {
+      const card = this.closest(".yg-program-card");
+      if (!card) return;
+
+      const titleEl =
+        card.querySelector(".yg-prog_title") ||
+        card.querySelector(".yg-program-title") ||
+        card.querySelector("h3, h4, h5") ||
+        card.querySelector("[class*='title']");
+
+      let title =
+        card.getAttribute("data-title")?.trim() ||
+        (titleEl ? titleEl.textContent.trim() : "") ||
+        "رحلة";
+
+      const key = card.getAttribute("data-program-key")?.trim() || title;
+
+      let price = parseFloat(card.getAttribute("data-price"));
+      if (isNaN(price) || price === 0) {
+        const priceEl = card.querySelector(".yg-prog_price, .yg-price, [class*='price']");
+        const sourceText = priceEl ? priceEl.textContent : card.textContent;
+        const match = sourceText.replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*(?:euro|€|يورو)?/i);
+        price = match ? parseFloat(match[1]) : 0;
+      }
+
+      const existingIndex = selectedTrips.findIndex((t) => t.key === key);
+
+      if (existingIndex > -1) {
+        selectedTrips.splice(existingIndex, 1);
+        this.classList.remove("selected");
+        this.style.backgroundColor = "";
+        this.style.color = "";
+        this.textContent = "احجز الآن";
+      } else {
+        selectedTrips.push({ key, title, price });
+        this.classList.add("selected");
+        this.style.backgroundColor = "#28a745";
+        this.style.color = "#fff";
+        this.textContent = "تم الاختيار ✓";
+      }
+
+      updateInvoice();
+
+      if (selectedTrips.length > 0 && invoiceSection) {
+        invoiceSection.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  });
+
+  // تحديث الإجمالي عند تغيير عدد الأفراد
+  if (guestsInput) {
+    guestsInput.addEventListener("input", updateInvoice);
+  }
+
+  // إرسال تفاصيل الحجز إلى واتساب
+  if (confirmBtn) {
+    confirmBtn.addEventListener("click", () => {
+      if (selectedTrips.length === 0) {
+        alert("من فضلك اختر رحلة واحدة على الأقل أولاً.");
+        return;
+      }
+
+      const name = document.getElementById("cust-name")?.value.trim() || "";
+      const phone = document.getElementById("cust-phone")?.value.trim() || "";
+      const pickup = document.getElementById("cust-pickup")?.value.trim() || "";
+      const date = dateInput?.value || "";
+      const guests = Math.max(1, parseInt(guestsInput?.value, 10) || 1);
+      const total = totalEl?.textContent || "0";
+
+      if (!name || !phone || !pickup || !date) {
+        alert("من فضلك أدخل الاسم بالكامل، رقم التليفون، مكان الركوب، وتاريخ الرحلة.");
+        return;
+      }
+
+      const tripsText = selectedTrips
+        .map((t, idx) => `${idx + 1}. ${t.title} (€${t.price})`)
+        .join("\n");
+
+      const message =
+        `*تأكيد حجز جديد - Yalla Gouna*\n\n` +
+        `*الرحلات المختارة:*\n${tripsText}\n\n` +
+        `*عدد الأفراد:* ${guests}\n` +
+        `*الاسم بالكامل:* ${name}\n` +
+        `*رقم التليفون:* ${phone}\n` +
+        `*مكان الركوب:* ${pickup}\n` +
+        `*تاريخ الرحلة:* ${date}\n` +
+        `*الإجمالي الكلي:* €${total}\n\n` 
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, "_blank");
+    });
+  }
+});
+  </script>
+
+</body>
+</html>
